@@ -74,7 +74,7 @@ const Contact = () => {
       <PageBanner
         title="Contact Us"
         subtitle="Let's Discuss Your Project"
-        background="assets/images/contact.webp"
+        background="/assets/images/contact.webp"
       />
 
       {/* Contact Information */}
@@ -83,9 +83,9 @@ const Contact = () => {
           <div className="text-center mb-16">
             <AnimatedSection>
               <span className="text-primary font-medium">Get In Touch</span>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mt-2 mb-4 text-green-400">Contact Information</h2>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mt-2 mb-4 text-primary">Contact Information</h2>
               <div className="w-20 h-1 bg-secondary mx-auto mb-6"></div>
-              <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+              <p className="max-w-2xl mx-auto text-gray-600 ">
                 Have questions or ready to start your project? Contact us today to schedule a consultation with our design experts.
               </p>
             </AnimatedSection>
@@ -96,15 +96,15 @@ const Contact = () => {
               <AnimatedSection
                 key={index}
                 delay={0.1 * index}
-                className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-elegant text-center hover:shadow-elegant-lg transition-all duration-300"
+                className="bg-white  rounded-3xl p-6 shadow-elegant text-center hover:shadow-elegant-lg transition-all duration-300"
               >
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-6">
                   {info.icon}
                 </div>
-                <h3 className="text-xl font-bold mb-4 text-gray-800 dark:text-white">{info.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-2">{info.content}</p>
+                <h3 className="text-xl font-bold mb-4 text-gray-800 ">{info.title}</h3>
+                <p className="text-gray-600  mb-2">{info.content}</p>
                 {info.secondaryContent && (
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">{info.secondaryContent}</p>
+                  <p className="text-gray-600  mb-4">{info.secondaryContent}</p>
                 )}
                 {info.link && (
                   <a
@@ -124,15 +124,15 @@ const Contact = () => {
             {/* Contact Form */}
             <AnimatedSection delay={0.2}>
               <div id="contact-form">
-                <h3 className="text-2xl font-bold mb-6 text-green-400 dark:text-white">Send Us a Message</h3>
+                <h3 className="text-2xl font-bold mb-6 text-primary ">Send Us a Message</h3>
                 <ContactForm />
               </div>
             </AnimatedSection>
 
             {/* Map */}
             <AnimatedSection delay={0.4}>
-              <h3 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Visit Our Studio</h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-elegant h-[500px]">
+              <h3 className="text-2xl font-bold mb-6 text-gray-800 ">Visit Our Studio</h3>
+              <div className="bg-white  rounded-3xl overflow-hidden shadow-elegant h-[500px]">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d243.9400247844682!2d8.547051095214862!3d11.971705051480983!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sng!4v1751287681868!5m2!1sen!2sng"
                   width="100%"
@@ -149,14 +149,14 @@ const Contact = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section className="py-20 bg-cream/60 ">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <AnimatedSection>
               <span className="text-primary font-medium">Have Questions?</span>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold mt-2 mb-4 text-green-400">Frequently Asked Questions</h2>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold mt-2 mb-4 text-primary">Frequently Asked Questions</h2>
               <div className="w-20 h-1 bg-secondary mx-auto mb-6"></div>
-              <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+              <p className="max-w-2xl mx-auto text-gray-600 ">
                 Find answers to common questions about our design process, services, and working with our team.
               </p>
             </AnimatedSection>
@@ -188,11 +188,11 @@ const Contact = () => {
               <AnimatedSection
                 key={index}
                 delay={0.1 * index}
-                className="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-elegant overflow-hidden"
+                className="mb-6 bg-white  rounded-3xl shadow-elegant overflow-hidden"
               >
                 <details className="group">
                   <summary className="flex items-center justify-between cursor-pointer p-6">
-                    <h3 className="text-lg font-bold text-gray-800 dark:text-white">{faq.question}</h3>
+                    <h3 className="text-lg font-bold text-gray-800 ">{faq.question}</h3>
                     <span className="relative flex-shrink-0 ml-4 w-4 h-4">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -206,7 +206,7 @@ const Contact = () => {
                     </span>
                   </summary>
                   <div className="px-6 pb-6 pt-0">
-                    <p className="text-gray-600 dark:text-gray-300">{faq.answer}</p>
+                    <p className="text-gray-600 ">{faq.answer}</p>
                   </div>
                 </details>
               </AnimatedSection>
@@ -219,8 +219,8 @@ const Contact = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center">
-            <h2 className="text-3xl font-serif font-bold mb-6 text-green-400">Connect With Us</h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+            <h2 className="text-3xl font-serif font-bold mb-6 text-primary">Connect With Us</h2>
+            <p className="text-gray-600  max-w-2xl mx-auto mb-8">
               Follow us on social media for design inspiration, project updates, and insights into the world of luxury interior design.
             </p>
             <div className="flex justify-center space-x-6">

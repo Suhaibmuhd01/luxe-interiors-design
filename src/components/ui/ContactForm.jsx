@@ -58,14 +58,14 @@ const ContactForm = () => {
   });
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 md:p-8">
-      <h3 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Get in Touch</h3>
+    <div className="bg-white  rounded-3xl shadow-lg p-6 md:p-8">
+      <h3 className="text-2xl font-bold mb-6 text-gray-800 ">Get in Touch</h3>
       
       {submitStatus === 'success' && (
         <motion.div 
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6"
+          className="bg-green-100 border border-green-400 text-primary px-4 py-3 rounded mb-6"
         >
           Thank you for your message! We'll get back to you soon.
         </motion.div>
@@ -85,7 +85,7 @@ const ContactForm = () => {
         {/* Form fields remain unchanged */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700  mb-1">
               Full Name *
             </label>
             <input
@@ -111,7 +111,7 @@ const ContactForm = () => {
           </div>
           
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700  mb-1">
               Email Address *
             </label>
             <input
@@ -138,7 +138,7 @@ const ContactForm = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor="phone" className="block text-sm font-medium text-gray-700  mb-1">
               Phone Number
             </label>
             <input
@@ -163,7 +163,7 @@ const ContactForm = () => {
           </div>
           
           <div>
-            <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor="subject" className="block text-sm font-medium text-gray-700  mb-1">
               Subject *
             </label>
             <input
@@ -184,7 +184,7 @@ const ContactForm = () => {
         </div>
         
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          <label htmlFor="message" className="block text-sm font-medium text-gray-700  mb-1">
             Your Message *
           </label>
           <textarea

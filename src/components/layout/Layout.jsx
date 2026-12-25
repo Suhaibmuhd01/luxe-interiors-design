@@ -1,26 +1,26 @@
-import { Outlet } from 'react-router-dom';
-import { useEffect } from 'react';
-import Header from './Header';
-import Footer from './Footer';
+import { Outlet, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import Header from "./Header";
+import Footer from "./Footer";
 
 const Layout = () => {
-  // Dark mode detection
-  useEffect(() => {
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
+  const { pathname, hash } = useLocation();
 
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-      if (event.matches) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
+  useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) {
+        requestAnimationFrame(() =>
+          el.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+        return;
       }
-    });
-  }, []);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
 
   return (
-    <div className="flex flex-col min-h-screen text-gray-800 bg-white dark:bg-gray-900 dark:text-white">
+    <div className="flex min-h-screen flex-col bg-ivory text-ink">
       <Header />
       <main className="flex-grow">
         <Outlet />

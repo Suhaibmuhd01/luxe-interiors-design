@@ -11,13 +11,13 @@ const NotFound = () => {
         robots="noindex, nofollow"
       />
 
-      <div className="min-h-screen flex items-center justify-center px-4 py-20">
+      <div className="flex min-h-screen items-center justify-center bg-ivory px-4 py-20">
         <div className="text-center">
           <motion.h1
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-8xl font-bold text-primary mb-6"
+            className="mb-6 font-serif text-8xl font-semibold text-primary"
           >
             404
           </motion.h1>
@@ -35,7 +35,7 @@ const NotFound = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto"
+            className="text-gray-600  mb-8 max-w-md mx-auto"
           >
             The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
           </motion.p>
@@ -47,7 +47,7 @@ const NotFound = () => {
           >
             <Link
               to="/"
-              className="bg-primary hover:bg-primary-dark text-grey px-8 py-3 rounded-full inline-block transition-colors duration-300"
+              className="btn-emerald"
             >
               Back to Home
             </Link>

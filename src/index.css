@@ -2,13 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-@media (prefers-color-scheme: light) {
-  .footer-social-icon {
-    color: #222 !important;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #c49a4c;
+    color: #0a1a14;
+  }
+  :focus-visible {
+    outline: 2px solid #c49a4c;
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
   }
 }
-@media (prefers-color-scheme: dark) {
-  .footer-social-icon {
-    color: #fff !important;
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest2 text-gold-dark;
   }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-10 bg-gold;
+  }
+  .eyebrow-light {
+    @apply text-gold-light;
+  }
+  .btn-gold {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-bold uppercase tracking-wider text-luxury-dark shadow-elegant transition duration-300 hover:-translate-y-0.5 hover:bg-gold-light;
+  }
+  .btn-emerald {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-elegant transition duration-300 hover:-translate-y-0.5 hover:bg-primary-light;
+  }
+  .btn-glass {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-7 py-3 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-white/20;
+  }
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+  .gold-rule {
+    @apply h-px w-20 bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+}
+
+/* Swiper pagination, refined to match the brand */
+.swiper-pagination {
+  bottom: 2rem !important;
+}
+.swiper-pagination-bullet {
+  width: 28px !important;
+  height: 3px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  opacity: 1 !important;
+  transition: all 0.35s ease;
+}
+.swiper-pagination-bullet-active {
+  background: #c49a4c !important;
+  width: 46px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep Swiper layers full-height inside the hero */
+.swiper,
+.swiper-wrapper,
+.swiper-slide {
+  height: 100%;
 }

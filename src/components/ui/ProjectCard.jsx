@@ -7,7 +7,7 @@ const ProjectCard = ({ project }) => {
   
   return (
     <motion.div 
-      className="group relative overflow-hidden rounded-lg shadow-elegant"
+      className="group relative overflow-hidden rounded-3xl shadow-elegant"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

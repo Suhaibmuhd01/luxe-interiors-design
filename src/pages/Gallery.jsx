@@ -66,7 +66,7 @@ const Gallery = () => {
       <PageBanner
         title="Our Portfolio"
         subtitle="Showcasing Our Finest Work"
-        background="assets/images/gallery.jpg"
+        background="/assets/images/gallery.jpg"
       />
 
       {/* Gallery Section */}
@@ -77,7 +77,7 @@ const Gallery = () => {
               <span className="font-medium text-primary">Our Work</span>
               <h2 className="mt-2 mb-4 font-serif text-3xl font-bold md:text-4xl">Featured Projects</h2>
               <div className="w-20 h-1 mx-auto mb-6 bg-secondary"></div>
-              <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+              <p className="max-w-2xl mx-auto text-gray-600 ">
                 Browse our portfolio of completed projects, showcasing the diverse range of spaces we've transformed for our clients.
               </p>
             </AnimatedSection>
@@ -91,7 +91,7 @@ const Gallery = () => {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-6 py-2 rounded-full transition-all duration-300 capitalize ${selectedCategory === category
                     ? 'bg-primary text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200   '
                   }`}
               >
                 {category}
@@ -110,7 +110,7 @@ const Gallery = () => {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5 }}
-                  className="overflow-hidden transition-all duration-300 bg-white rounded-lg cursor-pointer dark:bg-gray-800 shadow-elegant hover:shadow-elegant-lg group"
+                  className="overflow-hidden transition-all duration-300 bg-white rounded-3xl cursor-pointer  shadow-elegant hover:shadow-elegant-lg group"
                   onClick={() => handleProjectClick(project)}
                 >
                   <div className="relative h-64 overflow-hidden">
@@ -126,9 +126,9 @@ const Gallery = () => {
                     </div>
                   </div>
                   <div className="p-6">
-                    <h3 className="mb-2 text-xl font-bold text-gray-800 dark:text-white">{project.title}</h3>
+                    <h3 className="mb-2 text-xl font-bold text-gray-800 ">{project.title}</h3>
                     <p className="mb-4 capitalize text-primary">{project.category}</p>
-                    <p className="text-gray-600 dark:text-gray-300 line-clamp-3">
+                    <p className="text-gray-600  line-clamp-3">
                       {project.description}
                     </p>
                   </div>
@@ -192,24 +192,24 @@ const Gallery = () => {
             </div>
 
             {/* Project Info */}
-            <div className="p-6 bg-white dark:bg-gray-800">
-              <h2 className="mb-2 text-2xl font-bold text-gray-800 dark:text-white">{selectedProject.title}</h2>
+            <div className="p-6 bg-white ">
+              <h2 className="mb-2 text-2xl font-bold text-gray-800 ">{selectedProject.title}</h2>
               <p className="mb-4 capitalize text-primary">{selectedProject.category}</p>
               <div className="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
                 <div>
-                  <h3 className="mb-2 font-bold text-gray-800 dark:text-white">Client</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{selectedProject.client}</p>
+                  <h3 className="mb-2 font-bold text-gray-800 ">Client</h3>
+                  <p className="text-gray-600 ">{selectedProject.client}</p>
                 </div>
                 <div>
-                  <h3 className="mb-2 font-bold text-gray-800 dark:text-white">Location</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{selectedProject.location}</p>
+                  <h3 className="mb-2 font-bold text-gray-800 ">Location</h3>
+                  <p className="text-gray-600 ">{selectedProject.location}</p>
                 </div>
                 <div>
-                  <h3 className="mb-2 font-bold text-gray-800 dark:text-white">Year</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{selectedProject.year}</p>
+                  <h3 className="mb-2 font-bold text-gray-800 ">Year</h3>
+                  <p className="text-gray-600 ">{selectedProject.year}</p>
                 </div>
               </div>
-              <p className="text-gray-600 dark:text-gray-300">
+              <p className="text-gray-600 ">
                 {selectedProject.full_description || selectedProject.description}
               </p>
             </div>

@@ -1,85 +1,145 @@
-import { Link } from 'react-router-dom';
-import { FaFacebookF, FaTwitter, FaInstagram, FaWhatsapp, FaHeart, FaTiktok } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import { Link } from "react-router-dom";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaInstagram,
+  FaWhatsapp,
+  FaTiktok,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaClock,
+  FaArrowRight,
+} from "react-icons/fa";
+import { motion } from "framer-motion";
+
+const socials = [
+  {
+    icon: <FaFacebookF />,
+    url: "https://facebook.com/profile.php?id=61567135902792&mibextid=ZbWKwL",
+    label: "Facebook",
+  },
+  {
+    icon: <FaTwitter />,
+    url: "https://twitter.com/luxury57258?s=09",
+    label: "Twitter",
+  },
+  {
+    icon: <FaInstagram />,
+    url: "https://www.instagram.com/luxuryinteriodesign01?igsh=eG90cWlsdHF3NWNr",
+    label: "Instagram",
+  },
+  {
+    icon: <FaTiktok />,
+    url: "https://tiktok.com/@luxury.interior?_t=ZM-8tCiQmKUM57&_r=1",
+    label: "TikTok",
+  },
+  {
+    icon: <FaWhatsapp />,
+    url: "https://wa.me/2348022121271?text=Hello%20Luxury%20Interior%20Design,%20I%27d%20like%20to%20inquire%20about%20your%20services!",
+    label: "WhatsApp",
+  },
+];
+
+const quickLinks = [
+  { name: "Home", path: "/" },
+  { name: "About Us", path: "/about" },
+  { name: "Services", path: "/services" },
+  { name: "Products", path: "/products" },
+  { name: "Gallery", path: "/gallery" },
+  { name: "Team", path: "/team" },
+  { name: "Contact", path: "/contact" },
+];
+
+const services = [
+  { name: "Residential Design", path: "/services" },
+  { name: "Commercial Spaces", path: "/services" },
+  { name: "Space Planning", path: "/services" },
+  { name: "Custom Furniture", path: "/services" },
+  { name: "Colour Consultation", path: "/services" },
+  { name: "Project Management", path: "/services" },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-100 dark:bg-gray-800 pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          {/* Company Info */}
+    <footer className="relative overflow-hidden bg-luxury-dark text-white">
+      <div
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="container relative py-16 sm:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.1fr]">
           <div>
-            <h3 className="text-xl font-bold mb-6 text-gray-800 dark:text-white text-center">Luxury Interior Design</h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-6">
-              Transforming spaces into extraordinary environments that inspire, comfort, and reflect the unique personalities of our clients.
+            <Link to="/" className="flex items-center gap-3">
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-gold/60 bg-black">
+                <img
+                  src="/assets/logo/logo.jpg"
+                  alt=""
+                  className="absolute left-1/2 top-[2%] w-[185%] max-w-none -translate-x-1/2"
+                />
+              </span>
+              <span className="leading-tight">
+                <span className="block font-serif text-[22px] font-bold">
+                  Luxury Interior
+                </span>
+                <span className="block text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light">
+                  Design &amp; Decoration Ltd
+                </span>
+              </span>
+            </Link>
+            <p className="mt-6 max-w-sm leading-relaxed text-white/65">
+              Transforming spaces into extraordinary environments that inspire,
+              comfort, and reflect the unique personalities of our clients.
             </p>
-            <div className="flex space-x-4">
-              
-            {[
-  { icon: <FaFacebookF />, url: 'https://facebook.com/profile.php?id=61567135902792&mibextid=ZbWKwL', label: 'Facebook', color: '#1877F2' },
-  { icon: <FaTwitter />, url: 'https://twitter.com/luxury57258?s=09', label: 'Twitter', color: '#1DA1F2' },
-  { icon: <FaInstagram />, url: 'https://www.instagram.com/luxuryinteriodesign01?igsh=eG90cWlsdHF3NWNr', label: 'Instagram', color: '#E1306C' },
-  { icon: <FaTiktok />, url: 'https://tiktok.com/@luxury.interior?_t=ZM-8tCiQmKUM57&_r=1', label: 'Tiktok', color: '#000000' },
-  { icon: <FaWhatsapp />, url: 'https://wa.me/2348022121271?text=Hello%20Luxury%20Interior%20Design,%20I%27d%20like%20to%20inquire%20about%20your%20services!', label: 'WhatsApp', color: '#25D366' },
-].map((social, index) => (
-  <motion.a
-    key={index}
-    href={social.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={social.label}
-    className="w-10 h-10 rounded-full bg-transparent flex items-center justify-center hover:opacity-80 transition-opacity duration-300"
-    style={{ color: social.color }}
-    whileHover={{ y: -3 }}
-  >
-    {social.icon}
-  </motion.a>
-))}
+            <div className="mt-7 flex flex-wrap gap-3">
+              {socials.map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  whileHover={{ y: -3 }}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/5 text-white/85 transition hover:border-gold hover:bg-gold hover:text-luxury-dark"
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-xl font-bold mb-6 text-gray-800 dark:text-white">Quick Links</h3>
-            <ul className="space-y-3">
-              {[
-                { name: 'Home', path: '/' },
-                { name: 'About Us', path: '/about' },
-                { name: 'Services', path: '/services' },
-                { name: 'Gallery', path: '/gallery' },
-                { name: 'Team', path: '/team' },
-                { name: 'Contact', path: '/contact' }
-              ].map((link, index) => (
-                <li key={index}>
+          <nav aria-label="Footer">
+            <h3 className="font-serif text-xl font-bold">Explore</h3>
+            <div className="mt-3 h-px w-12 bg-gold" />
+            <ul className="mt-6 space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-300"
+                    className="group inline-flex items-center gap-2 text-white/65 transition hover:text-gold-light"
                   >
+                    <FaArrowRight
+                      className="text-[10px] text-gold opacity-0 transition group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Services */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-gray-800 dark:text-white">Our Services</h3>
-            <ul className="space-y-3">
-              {[
-                { name: 'Residential Design', path: '/services#residential' },
-                { name: 'Commercial Spaces', path: '/services#commercial' },
-                { name: 'Space Planning', path: '/services#planning' },
-                { name: 'Custom Furniture', path: '/services#furniture' },
-                { name: 'Color Consultation', path: '/services#color' },
-                { name: 'Project Management', path: '/services#management' }
-              ].map((service, index) => (
-                <li key={index}>
+            <h3 className="font-serif text-xl font-bold">Our Services</h3>
+            <div className="mt-3 h-px w-12 bg-gold" />
+            <ul className="mt-6 space-y-3">
+              {services.map((service) => (
+                <li key={service.name}>
                   <Link
                     to={service.path}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-300"
+                    className="text-white/65 transition hover:text-gold-light"
                   >
                     {service.name}
                   </Link>
@@ -88,48 +148,69 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h3 id='contact' className="text-xl font-bold mb-6 text-gray-800 dark:text-white">Contact Us</h3>
-            <ul className="space-y-3">
-              <li className="flex">
-                <span className="text-primary mr-3">•</span>
-                <span className="text-gray-600 dark:text-gray-300">No 18 Zaria road, gyadi-gyadi, kano state</span>
+            <h3 className="font-serif text-xl font-bold">Visit the Studio</h3>
+            <div className="mt-3 h-px w-12 bg-gold" />
+            <ul className="mt-6 space-y-5 text-white/70">
+              <li className="flex gap-3">
+                <FaMapMarkerAlt
+                  className="mt-1 shrink-0 text-gold"
+                  aria-hidden="true"
+                />
+                <span>
+                  No 18 Zaria Road, Gyadi-Gyadi,
+                  <br />
+                  Kano State, Nigeria
+                </span>
               </li>
-              <li className="flex">
-                <span className="text-primary mr-3">•</span>
-                <a href="tel:+2348022121271" className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-300">
-                  +2348022121271
+              <li className="flex gap-3">
+                <FaPhoneAlt
+                  className="mt-1 shrink-0 text-gold"
+                  aria-hidden="true"
+                />
+                <a
+                  href="tel:+2348022121271"
+                  className="transition hover:text-gold-light"
+                >
+                  +234 802 212 1271
                 </a>
               </li>
-              <li className="flex">
-                <span className="text-primary mr-3">•</span>
-                <a href="mailto:info@luxuryinterior.com" className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-300">
+              <li className="flex gap-3">
+                <FaEnvelope
+                  className="mt-1 shrink-0 text-gold"
+                  aria-hidden="true"
+                />
+                <a
+                  href="mailto:info@luxuryinterior.com"
+                  className="break-all transition hover:text-gold-light"
+                >
                   info@luxuryinterior.com
                 </a>
               </li>
-              <li className="flex">
-                <span className="text-primary mr-3">•</span>
-                <span className="text-gray-600 dark:text-gray-300">Mon - Fri: 9:00 AM - 6:00 PM</span>
-              </li>
-              <li className="flex">
-                <span className="text-primary mr-3">•</span>
-                <span className="text-gray-600 dark:text-gray-300">Sat: 10:00 AM - 2:00 PM</span>
+              <li className="flex gap-3">
+                <FaClock
+                  className="mt-1 shrink-0 text-gold"
+                  aria-hidden="true"
+                />
+                <span>
+                  Mon to Fri: 9:00 AM to 6:00 PM
+                  <br />
+                  Sat: 10:00 AM to 2:00 PM
+                </span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-600 dark:text-gray-300 text-center md:text-left mb-4 md:mb-0">
-              © {currentYear} Luxury Interior Design & Decoration Limited. All rights reserved.
-            </p>
-            <p className="text-gray-600 dark:text-gray-300 text-center md:text-right">
-              Made with <FaHeart className="inline text-primary mx-1" /> by MTC WORLD
-            </p>
-          </div>
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-sm text-white/50 md:flex-row md:text-left">
+          <p>
+            © {currentYear} Luxury Interior Design &amp; Decoration Limited. All
+            rights reserved.
+          </p>
+          <p className="tracking-wide">
+            Crafted with care by{" "}
+            <span className="font-bold text-gold-light">MTC WORLD</span>
+          </p>
         </div>
       </div>
     </footer>

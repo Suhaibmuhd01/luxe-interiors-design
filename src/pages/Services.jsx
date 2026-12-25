@@ -35,7 +35,7 @@ const Services = () => {
       <PageBanner
         title="Our Services"
         subtitle="Tailored Design Solutions"
-        background="assets/images/services.jpg"
+        background="/assets/images/services.jpg"
       />
 
       {/* Services Overview */}
@@ -44,9 +44,9 @@ const Services = () => {
           <div className="mb-16 text-center">
             <AnimatedSection>
               <span className="font-medium text-gray-200">What We Offer</span>
-              <h2 className="mt-2 mb-4 font-serif text-3xl font-bold md:text-4xl text-green-400">Comprehensive Design Solutions</h2>
+              <h2 className="mt-2 mb-4 font-serif text-3xl font-bold md:text-4xl text-primary">Comprehensive Design Solutions</h2>
               <div className="w-20 h-1 mx-auto mb-6 bg-secondary"></div>
-              <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+              <p className="max-w-2xl mx-auto text-gray-600 ">
                 We provide a full spectrum of interior design services tailored to meet your specific needs and bring your vision to life.
               </p>
             </AnimatedSection>
@@ -60,7 +60,7 @@ const Services = () => {
                 onClick={() => setActiveTab(category.id)}
                 className={`px-6 py-2 rounded-full transition-all duration-300 ${activeTab === category.id
                   ? 'bg-primary text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200   '
                   }`}
               >
                 {category.name}
@@ -74,7 +74,7 @@ const Services = () => {
               <AnimatedSection
                 key={service.id}
                 delay={0.1 * index}
-                className="overflow-hidden transition-all duration-300 bg-white rounded-lg dark:bg-gray-800 shadow-elegant hover:shadow-elegant-lg group"
+                className="overflow-hidden transition-all duration-300 bg-white rounded-3xl  shadow-elegant hover:shadow-elegant-lg group"
               >
                 <div className="relative h-56 overflow-hidden">
                   <img
@@ -89,14 +89,14 @@ const Services = () => {
                   </div>
                 </div>
                 <div className="p-6">
-                  <p className="mb-6 text-gray-600 dark:text-gray-300">
+                  <p className="mb-6 text-gray-600 ">
                     {service.description}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {service.features.map((feature, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 text-xs rounded-full bg-primary/10 dark:bg-primary/20 text-primary"
+                        className="px-3 py-1 text-xs rounded-full bg-primary/10  text-primary"
                       >
                         {feature}
                       </span>
@@ -117,14 +117,14 @@ const Services = () => {
       </section>
 
       {/* Design Process */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section className="py-20 bg-cream/60 ">
         <div className="container px-4 mx-auto">
           <div className="mb-16 text-center">
             <AnimatedSection>
               <span className="font-medium">How We Work</span>
-              <h2 className="mt-2 mb-4 font-serif text-3xl font-bold md:text-4xl text-green-300">Our Design Process</h2>
+              <h2 className="mt-2 mb-4 font-serif text-3xl font-bold md:text-4xl text-primary">Our Design Process</h2>
               <div className="w-20 h-1 mx-auto mb-6 bg-secondary"></div>
-              <p className="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">
+              <p className="max-w-2xl mx-auto text-gray-600 ">
                 Our systematic approach ensures a smooth journey from concept to completion, delivering exceptional results that exceed expectations.
               </p>
             </AnimatedSection>
@@ -168,20 +168,20 @@ const Services = () => {
                   className={`md:flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
                   <motion.div
-                    initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 36 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                     className="p-4 md:w-1/2"
                   >
-                    <div className={`bg-white dark:bg-gray-800 rounded-lg p-6 shadow-elegant ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}>
+                    <div className={`bg-white  rounded-3xl p-6 shadow-elegant ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}>
                       <div className="flex items-center mb-4">
                         <div className="flex items-center justify-center w-10 h-10 mr-4 font-bold text-white rounded-full bg-primary">
                           {process.step}
                         </div>
-                        <h3 className="text-xl font-bold text-gray-800 dark:text-white">{process.title}</h3>
+                        <h3 className="text-xl font-bold text-gray-800 ">{process.title}</h3>
                       </div>
-                      <p className="text-gray-600 dark:text-gray-300">{process.description}</p>
+                      <p className="text-gray-600 ">{process.description}</p>
                     </div>
                   </motion.div>
                   <div className="hidden w-1/2 md:block"></div>
@@ -193,7 +193,7 @@ const Services = () => {
       </section>
 
       {/* Testimonial */}
-      <section className="py-20 bg-primary/5 dark:bg-gray-800">
+      <section className="py-20 bg-primary/5 ">
         <div className="container px-4 mx-auto">
           <AnimatedSection className="max-w-4xl mx-auto text-center">
             <div className="mb-6">
@@ -201,18 +201,18 @@ const Services = () => {
                 <path d="M464 256h-80v-64c0-35.3 28.7-64 64-64h8c13.3 0 24-10.7 24-24V56c0-13.3-10.7-24-24-24h-8c-88.4 0-160 71.6-160 160v240c0 26.5 21.5 48 48 48h128c26.5 0 48-21.5 48-48V304c0-26.5-21.5-48-48-48zm-288 0H96v-64c0-35.3 28.7-64 64-64h8c13.3 0 24-10.7 24-24V56c0-13.3-10.7-24-24-24h-8C71.6 32 0 103.6 0 192v240c0 26.5 21.5 48 48 48h128c26.5 0 48-21.5 48-48V304c0-26.5-21.5-48-48-48z"></path>
               </svg>
             </div>
-            <blockquote className="mb-6 font-serif text-xl italic text-gray-700 md:text-2xl dark:text-gray-300">
+            <blockquote className="mb-6 font-serif text-xl italic text-gray-700 md:text-2xl ">
               "Working with Luxury Interior Design was an exceptional experience from start to finish. Their team's creativity, professionalism, and attention to detail transformed our home into a stunning space that perfectly reflects our lifestyle and taste."
             </blockquote>
             <div className="flex items-center justify-center">
               <img
-                src="assets/images/client4.webp"
+                src="/assets/images/client4.webp"
                 alt="Client"
                 className="object-cover w-12 h-12 mr-4 rounded-full"
               />
               <div className="text-left">
-                <h4 className="font-bold text-gray-800 dark:text-white">Mukhtar Muhammad</h4>
-                <p className="text-gray-600 dark:text-gray-400">Residential Client</p>
+                <h4 className="font-bold text-gray-800 ">Mukhtar Muhammad</h4>
+                <p className="text-gray-600">Residential Client</p>
               </div>
             </div>
           </AnimatedSection>
@@ -240,7 +240,7 @@ const Services = () => {
               </div>
               <div className="hidden lg:block relative h-full min-h-[300px]">
                 <img
-                  src="assets/images/transform.jpg"
+                  src="/assets/images/transform.jpg"
                   alt="Luxury Interior"
                   className="absolute inset-0 object-cover w-full h-full"
                 />
